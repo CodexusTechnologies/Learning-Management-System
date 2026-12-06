@@ -1,0 +1,25 @@
+{
+  "name": "codexus-lms",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Codexus LMS: a complete learning management system by Codexus Technologies",
+  "author": "Codexus Technologies",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,blue \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server",
+    "seed": "npm run seed -w server",
+    "test": "npm test -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

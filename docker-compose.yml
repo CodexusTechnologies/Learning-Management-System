@@ -1,0 +1,16 @@
+services:
+  codexus-lms:
+    build: .
+    image: codexus/lms:latest
+    container_name: codexus-lms
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    environment:
+      JWT_SECRET: ${JWT_SECRET:-please_change_this_secret}
+      SEED_ON_EMPTY: "true"
+    volumes:
+      - codexus-data:/data
+
+volumes:
+  codexus-data:
